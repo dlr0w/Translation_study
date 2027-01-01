@@ -2,24 +2,18 @@ package main
 
 import (
 	"log"
-	"net/http"
 
-	"github.com/gin-gonic/gin"
+	"github.com/dlr0w/Translation_study/backend/internal/router"
 )
 
 func main() {
-	router := gin.Default()
+	r, err := router.New()
 
-	router.GET("/health", healthHandler)
-
-	if err := router.Run(":8083"); err != nil {
+	if err != nil {
 		log.Fatal(err)
 	}
-}
 
-func healthHandler(c *gin.Context) {
-	c.JSON(http.StatusOK, gin.H{
-		"status":  "ok",
-		"message": "Hello Air!",
-	})
+	if err := r.Run(":8083"); err != nil {
+		log.Fatal(err)
+	}
 }
