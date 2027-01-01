@@ -1,0 +1,9 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    ports:
+      - "127.0.0.1:8083:8083"
+    volumes:
+      - ./backend:/app
