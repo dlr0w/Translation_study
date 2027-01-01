@@ -14,7 +14,7 @@ func New() (*gin.Engine, error) {
 		return nil, err
 	}
 
-	r.GET("health", handler.Health)
+	r.GET("/health", handler.Health)
 
 	return r, nil
 }
