@@ -1,4 +1,18 @@
 services:
+  frontend:
+    build:
+      context: .
+      dockerfile: translation_study_app_flutter/Dockerfile.dev
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./translation_study_app_flutter/lib:/app/translation_study_app_flutter/lib
+      - ./translation_study_app_flutter/web:/app/translation_study_app_flutter/web
+      - ./translation_study_app_flutter/assets:/app/translation_study_app_flutter/assets
+      - ./translation_study_app_client/lib:/app/translation_study_app_client/lib
+    stdin_open: true
+    tty: true
+
   backend:
     build:
       context: ./backend

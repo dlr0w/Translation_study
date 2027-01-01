@@ -1,0 +1,28 @@
+FROM ghcr.io/gmeligio/flutter-web:3.44.6
+
+USER root
+
+RUN mkdir -p /app && chown flutter:flutter /app
+
+USER flutter
+
+WORKDIR /app
+
+COPY --chown=flutter:flutter pubspec.yaml pubspec.lock ./
+
+COPY --chown=flutter:flutter translation_study_app_client/pubspec.yaml \
+    ./translation_study_app_client/
+
+COPY --chown=flutter:flutter translation_study_app_server/pubspec.yaml \
+    ./translation_study_app_server/
+
+COPY --chown=flutter:flutter translation_study_app_flutter/pubspec.yaml \
+    ./translation_study_app_flutter/
+
+RUN flutter pub get
+
+WORKDIR /app/translation_study_app_flutter
+
+EXPOSE 3000
+
+CMD ["flutter", "run", "-d", "web-server", "--web-hostname", "0.0.0.0", "--web-port", "3000", "--no-pub"]
