@@ -7,3 +7,7 @@ services:
       - "127.0.0.1:8083:8083"
     volumes:
       - ./backend:/app
+      - backend_tmp:/app/tmp
+
+volumes:
+  backend_tmp:
